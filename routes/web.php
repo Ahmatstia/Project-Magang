@@ -3,18 +3,8 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SuratController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\UserController; // <-- WAJIB ADA!
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 // Redirect root ke dashboard
 Route::get('/', function () {
@@ -28,16 +18,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // ==================== SURAT CRUD ====================
-    // Resource controller untuk semua operasi CRUD surat
     Route::resource('surat', SuratController::class);
-
-    // API Endpoint untuk mendapatkan counter surat berikutnya
     Route::post('/surat/counter', [SuratController::class, 'getCounter'])->name('surat.counter');
 
     // ==================== EXPORT ====================
-    // Export data surat ke berbagai format
     Route::prefix('export')->name('export.')->group(function () {
-        Route::get('/excel', [SuratController::class, 'export'])->defaults('format', 'excel')->name('excel');
         Route::get('/pdf', [SuratController::class, 'export'])->defaults('format', 'pdf')->name('pdf');
         Route::get('/csv', [SuratController::class, 'export'])->defaults('format', 'csv')->name('csv');
     });
@@ -49,18 +34,23 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/klasifikasi', [ReportController::class, 'klasifikasi'])->name('klasifikasi');
     });
 
+    // ==================== MANAJEMEN USER (HANYA ADMIN) ====================
+    Route::middleware(['admin'])->prefix('users')->name('users.')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->name('index');
+        Route::post('/', [UserController::class, 'store'])->name('store');
+        Route::get('/{user}', [UserController::class, 'show'])->name('show');
+        Route::put('/{user}', [UserController::class, 'update'])->name('update');
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+    });
+
     // ==================== BACKUP ====================
     Route::get('/backup/download', [SuratController::class, 'backup'])->name('backup.download');
 });
 
 // ==================== DEVELOPMENT ONLY ROUTES ====================
-// Route khusus untuk development - HAPUS jika di production!
 if (app()->environment('local', 'development')) {
     Route::prefix('dev')->name('dev.')->middleware(['auth'])->group(function () {
-        // Regenerate semua nomor surat (untuk migrasi data)
         Route::get('/regenerate', [SuratController::class, 'regenerateAllNumbers'])->name('regenerate');
-
-        // Test export (untuk debugging)
         Route::get('/test-export/{format}', function ($format) {
             $controller = app(SuratController::class);
             return $controller->export($format);
@@ -69,12 +59,9 @@ if (app()->environment('local', 'development')) {
 }
 
 // ==================== AUTHENTICATION ROUTES ====================
-// Route untuk login, register, forgot password, dll
-// File ini di-generate otomatis oleh Laravel Breeze/Jetstream
 require __DIR__ . '/auth.php';
 
 // ==================== FALLBACK ROUTE ====================
-// Route ini akan dijalankan jika tidak ada route yang cocok
 Route::fallback(function () {
     return redirect()->route('dashboard')->with('error', 'Halaman tidak ditemukan!');
 });

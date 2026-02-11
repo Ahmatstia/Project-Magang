@@ -10,6 +10,7 @@ use App\Exports\SuratExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use App\Exports\HtmlExcelExportService; 
 
 class SuratController extends Controller
 {
@@ -184,28 +185,23 @@ class SuratController extends Controller
     /**
      * Export data surat ke berbagai format
      */
-    public function export($format = null)
+   public function export($format = null)
     {
-        // Ambil format dari route parameter
         $format = $format ?? request('format');
-
-        // Validasi format
-        $allowedFormats = ['excel', 'pdf', 'csv'];
+        
+        $allowedFormats = ['pdf', 'csv']; // HAPUS EXCEL!
         if (!in_array($format, $allowedFormats)) {
             return redirect()->back()->with('error', 'Format export tidak valid!');
         }
-
-        // Ambil parameter filter dari request
+        
         $filters = [
             'search' => request('search'),
             'klasifikasi_id' => request('klasifikasi'),
             'tahun' => request('tahun'),
         ];
-
+        
         try {
             switch ($format) {
-                case 'excel':
-                    return $this->exportService->exportToExcel($filters);
                 case 'pdf':
                     return $this->exportService->exportToPDF($filters);
                 case 'csv':
@@ -214,7 +210,6 @@ class SuratController extends Controller
                     return redirect()->back()->with('error', 'Format tidak didukung');
             }
         } catch (\Exception $e) {
-            \Log::error('Export error: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
         }
     }

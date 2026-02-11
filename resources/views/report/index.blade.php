@@ -16,8 +16,8 @@
                     </select>
                 </div>
                 <div class="col-md-9 text-end">
-                    <a href="{{ route('export.excel') }}?tahun={{ $tahun }}" class="btn btn-success">
-                        <i class="fas fa-file-excel me-1"></i> Export Excel
+                    <a href="{{ route('export.csv') }}?tahun={{ $tahun }}" class="btn btn-success">
+                        <i class="fas fa-file-csv me-1"></i> Export CSV
                     </a>
                     <a href="{{ route('export.pdf') }}?tahun={{ $tahun }}" class="btn btn-danger">
                         <i class="fas fa-file-pdf me-1"></i> Export PDF

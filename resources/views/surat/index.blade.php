@@ -10,24 +10,19 @@
             <a href="{{ route('surat.create') }}" class="btn btn-primary">
                 <i class="fas fa-plus me-1"></i> Tambah Surat
             </a>
-            <div class="btn-group">
+           <div class="btn-group">
                 <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown">
                     <i class="fas fa-download me-1"></i> Export
                 </button>
                 <ul class="dropdown-menu">
                     <li>
-                        <a class="dropdown-item" href="{{ route('export.excel') }}?{{ http_build_query(request()->except('page')) }}">
-                            <i class="fas fa-file-excel me-2"></i>Excel
-                        </a>
-                    </li>
-                    <li>
                         <a class="dropdown-item" href="{{ route('export.pdf') }}?{{ http_build_query(request()->except('page')) }}">
-                            <i class="fas fa-file-pdf me-2"></i>PDF
+                            <i class="fas fa-file-pdf me-2"></i> PDF
                         </a>
                     </li>
                     <li>
                         <a class="dropdown-item" href="{{ route('export.csv') }}?{{ http_build_query(request()->except('page')) }}">
-                            <i class="fas fa-file-csv me-2"></i>CSV
+                            <i class="fas fa-file-csv me-2"></i> CSV
                         </a>
                     </li>
                 </ul>

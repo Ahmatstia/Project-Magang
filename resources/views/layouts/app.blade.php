@@ -19,6 +19,9 @@
     
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Toastr CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
@@ -127,6 +130,17 @@
                                 <i class="fas fa-chart-pie me-2"></i> Laporan
                             </a>
                         </li>
+                        
+                        {{-- MENU ADMIN --}}
+                        @auth
+                            @if(auth()->user()->is_admin)
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">
+                                    <i class="fas fa-users-cog me-2"></i> Manajemen User
+                                </a>
+                            </li>
+                            @endif
+                        @endauth
                     </ul>
                 </div>
             </div>
@@ -162,6 +176,19 @@
 
     <!-- Alpine.js -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    
+    <!-- Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    
+    <script>
+        // Toastr configuration
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000",
+        };
+    </script>
 
     @stack('scripts')
 </body>

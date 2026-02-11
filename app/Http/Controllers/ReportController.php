@@ -20,9 +20,8 @@ class ReportController extends Controller
 
         $monthlyReport = $this->exportService->generateMonthlyReport($tahun);
         $klasifikasiReport = $this->exportService->generateKlasifikasiReport($tahun);
-        $backups = $this->exportService->getBackupList();
 
-        return view('report.index', compact('monthlyReport', 'klasifikasiReport', 'backups', 'tahun'));
+        return view('report.index', compact('monthlyReport', 'klasifikasiReport', 'tahun'));
     }
 
     public function monthly()
